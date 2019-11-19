@@ -8,4 +8,4 @@ A network diagram seems to be the best candidate to visualise this data structur
 
 ![RDF](https://s3.amazonaws.com/dev.assets.neo4j.com/wp-content/uploads/20180227014448/neo4j-rdf-graph-database-reasoning-engine.png)
 
-An RDF Structure visualisation from [source](https://s3.amazonaws.com/dev.assets.neo4j.com/wp-content/uploads/20180227014448/neo4j-rdf-graph-database-reasoning-engine.png)
+A RDF Structure visualisation from [source](https://s3.amazonaws.com/dev.assets.neo4j.com/wp-content/uploads/20180227014448/neo4j-rdf-graph-database-reasoning-engine.png)
