@@ -10,5 +10,14 @@ A RDF Structure visualisation from [source](https://s3.amazonaws.com/dev.assets.
 #### Graph type
 A network diagram seems to be the best candidate to visualise this data structure. A network diagram is used to show how objects are connected to each other. An object is presented as a node. The node can be connected with multiple other nodes and can be grouped together to form dedicated clusters. 
 
+![Prototype](https://github.com/SqueezyDough/frontend-data/blob/master/github/network.png)
+
+#### Interaction
+* Click on node shows tooltip with details and link
+* Search uri via search box updates the diagram and shows the relations of the uri within the database
+
+
+
+
 
 
