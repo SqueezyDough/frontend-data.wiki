@@ -19,8 +19,12 @@ A network diagram seems to be the best candidate to visualise this data structur
 ![Prototype](https://github.com/SqueezyDough/frontend-data/blob/master/github/network.png)
 
 #### Interaction
-* Click on node shows tooltip with details and link
-* Search uri via search box updates the diagram and shows the relations of the uri within the database
+* Click own a node will only show all connections to that node.
+* Hover on node shows tooltip with details and link.
+* Search uri via search box updates the diagram and shows the relations of the uri within the database.
+
+#### Concessions
+Due to only be able to fetch the categories instead of having both categories and items, I won't be able to show these items. The network diagram will appear to be more of a tree diagram, but when including these items this will not be the case. Just because I only have the categorical data now doesn't mean that it is therefore the wrong visualisation type to use. The goal of this visualisation is to present as much of the database as I possibly can and because the database is a network at heart, a network diagram should be used.
 
 
 
