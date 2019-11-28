@@ -13,7 +13,7 @@
 * [Zoom functionality](https://github.com/SqueezyDough/frontend-data/wiki/Zoom-functionality)
 
 ## Code Wizard Guild
-* [Failed spells](https://github.com/SqueezyDough/frontend-data/wiki/Failed-spells)
+* [Apprentice spells](https://github.com/SqueezyDough/frontend-data/wiki/Apprentice-spells)
 
 ## Reflection
 * [Using D3.js](https://github.com/SqueezyDough/frontend-data/wiki/Using-D3.js)
