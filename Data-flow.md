@@ -18,7 +18,7 @@ I've set up the application to have a really simple structure while still using 
 ## Data flow
 ### index.html
 #### Modules
-I import 3 modules at the start of my script. These contain the functions to fetch the data, transform it and then pass it to the `drawGraph` function to draw the graph with the correct data.
+I import 3 modules at the start of my script. These contain the functions to fetch the data, transform it and then pass it to the `drawGraph` function from the app module to draw the graph with the correct data.
 ```
 // index.html
 
@@ -37,6 +37,72 @@ data.getLinks().then( linksList => {
     });
 });
 ```
+
+## Fetching data
+### Getting all unique nodes
+It is important for my data pattern to get a list of unique Nodes. With this query I get all nodes that refer to the highest node which is "Functionele categorie". From here we can get all other category nodes in the database. This function can be called from `index.html` because I export it in this file.
+```
+// data.js
+
+function getNodes () {
+    const url ="https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-34/sparql";
+
+    const query = `
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct: <http://purl.org/dc/terms/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+    PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+    PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+    PREFIX gn: <http://www.geonames.org/ontology#>
+    SELECT ?tm ?tmLabel WHERE {
+      <https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower* ?tm .
+      ?tm skos:prefLabel ?tmLabel .
+    } ORDER BY ?tmLabel
+    `
+
+    return runQuery(url, query);
+}
+```
+
+### Getting all links
+I execute another query to get all the links. The link should have a source and a target reference. This query gives me all references from the highest node.
+```
+function getLinks () {
+    const url ="https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-34/sparql";
+
+    const query = `
+    PREFIX dc: <http://purl.org/dc/elements/1.1/>
+    PREFIX dct: <http://purl.org/dc/terms/>
+    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+    PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+    PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+    PREFIX gn: <http://www.geonames.org/ontology#>
+    SELECT ?tm ?tmLabel ?pred ?obj WHERE {
+    VALUES ?pred { skos:narrower }
+    <https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower* ?tm .
+    ?tm skos:prefLabel ?tmLabel .
+    ?tm ?pred ?obj .
+    } ORDER BY ?tm
+    `
+
+    return runQuery(url, query);
+}
+```
+
+### Running the query
+After I have defined the query I run this function every time. It simply executes the query passed to this function and returns the results.
+```
+// run the query
+function runQuery(url, query) {
+    return fetch(url+"?query="+ encodeURIComponent(query) +"&format=json")
+    .then(res => res.json())
+    .then(json => {
+        return json.results.bindings;
+    });
+}
+```
+
+## Transform the data
 
 
 
