@@ -8,7 +8,7 @@
 ## D3.js Network diagram 
 * [Data flow](https://github.com/SqueezyDough/frontend-data/wiki/Data-flow)
 * [Data pattern](https://github.com/SqueezyDough/frontend-data/wiki/Data-pattern)
-* [Simulation](https://github.com/SqueezyDough/frontend-data/wiki/Simulation)
+* [Force simulation](https://github.com/SqueezyDough/frontend-data/wiki/Force-simulation)
 * [Update pattern](https://github.com/SqueezyDough/frontend-data/wiki/Update-pattern)
 * [Zoom functionality](https://github.com/SqueezyDough/frontend-data/wiki/Zoom-functionality)
 * [Tooltip and infobox](https://github.com/SqueezyDough/frontend-data/wiki/Tooltip-and-infobox)
