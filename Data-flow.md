@@ -150,7 +150,10 @@ function createNodes(nodesList, tmNodes) {
 }
 ```
 
-After all that it is time to pass the nodes and links to the d3 function in the `app.js` file
+After all that it is time to pass the nodes and links to the d3 function in the `app.js` file.
+```
+app.drawGraph(nodes, links);
+```
 
 
 
