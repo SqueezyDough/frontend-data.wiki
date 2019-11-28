@@ -6,9 +6,9 @@
 * [Milestones](https://github.com/SqueezyDough/frontend-data/wiki/Milestones)
 
 ## D3.js Network diagram 
-* [Base structure](https://github.com/SqueezyDough/frontend-data/wiki/Base-structure)
+* [Data pattern](https://github.com/SqueezyDough/frontend-data/wiki/Data-pattern)
+* [Additional functionality](https://github.com/SqueezyDough/frontend-data/wiki/Additional-functionality)
 
 
-## Additional functionalities
 
 ## Code Wizard Failed Spells
