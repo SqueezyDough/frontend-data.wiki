@@ -6,6 +6,8 @@
 * [Milestones](https://github.com/SqueezyDough/frontend-data/wiki/Milestones)
 
 ## D3.js Network diagram 
+* [Base structure](https://github.com/SqueezyDough/frontend-data/wiki/Base-structure)
+
 
 ## Additional functionalities
 
