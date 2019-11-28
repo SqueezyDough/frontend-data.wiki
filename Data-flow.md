@@ -1,4 +1,4 @@
-## Structure
+## Project structure
 
 I've set up the application to have a really simple structure while still using some modularity.
 
