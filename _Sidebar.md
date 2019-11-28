@@ -1,4 +1,4 @@
-## General information
+## Project information
 * [Debrief](https://github.com/SqueezyDough/frontend-data/wiki/Debrief)
 * [Concept](https://github.com/SqueezyDough/frontend-data/wiki/Concept)
 * [Data](https://github.com/SqueezyDough/frontend-data/wiki/Data)
