@@ -20,6 +20,9 @@ A network diagram seems to be the best candidate to visualise this data structur
 #### Interaction
 * Click own a node will only show all connections to that node.
 * Hover on node shows tooltip with details and link.
+
+#### Optional interaction
+* Click on a parent node shows leafs (blue nodes)
 * Search uri via search box updates the diagram and shows the relations of the uri within the database.
 
 #### Concessions
