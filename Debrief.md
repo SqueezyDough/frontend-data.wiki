@@ -1,0 +1,1 @@
+This application is made in cooperation with the NMVW (National Museum of World Cultures) and as an assignment for the course front-end data. The NMVW has recently published its digitised collection. My assignment is to visualise this collection using their new database with the D3.js framework.
