@@ -1,7 +1,7 @@
-## Concept
-### NMVW RDF Network Diagram
+## NMVW RDF Network Diagram
 The NMVW database is quite complex in nature. It relational basis is structured in triples, which means that an item has a relation with a subject, a predicate and an object. I want to visualise the complexity of this database to create a better understanding of its complex structure for both new and well-trained users.
 
+### Target Audience
 #### Use case for new users
 As previously mentioned the database structure is quite complex. Therefore, creating the right sparql query can be difficult, because the underlying levels are both abstract and complex. Visualising this can help to create a better understanding of the database for new users. 
 
