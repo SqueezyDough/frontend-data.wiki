@@ -11,6 +11,7 @@
 * [Simulation](https://github.com/SqueezyDough/frontend-data/wiki/Simulation)
 * [Update pattern](https://github.com/SqueezyDough/frontend-data/wiki/Update-pattern)
 * [Zoom functionality](https://github.com/SqueezyDough/frontend-data/wiki/Zoom-functionality)
+* [Tooltip and infobox](https://github.com/SqueezyDough/frontend-data/wiki/Tooltip-and-infobox)
 
 ## Code Wizard Guild
 * [Apprentice spells](https://github.com/SqueezyDough/frontend-data/wiki/Apprentice-spells)
