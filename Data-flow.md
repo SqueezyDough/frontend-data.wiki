@@ -15,6 +15,8 @@ I've set up the application to have a really simple structure while still using 
 * package.json
 * README.md
 
+***
+
 ## Data flow
 ### index.html
 #### Modules
@@ -37,6 +39,8 @@ data.getLinks().then( linksList => {
     });
 });
 ```
+
+***
 
 ## Fetching data
 ### Getting all unique nodes
@@ -102,7 +106,51 @@ function runQuery(url, query) {
 }
 ```
 
+***
+
 ## Transform the data
+### Creating an array of links
+I first create an array of links. I simply iterate over the json data from the query and create a new link object from it with the right structure for D3.
+```
+function createLinksList (array) {
+    if (array) {
+        return array.map( item => {
+            let link = {};
+
+            link.source = item.tm.value;
+            link.predicate = item.pred.value;
+            link.target = item.obj.value;
+
+            return link;
+        });
+    }
+}
+```
+
+### Creating an array of nodes
+I do the same for the nodes, however with one significant difference. I check if the array of source nodes includes this item. If so, I know that this node has been referred by other nodes and is therefore both a parent and a child (Excluding the highest node). If not the node only has a parent node and no other children. I present this by adding a leaf or node type to the node which corresponds with the node references.
+```
+function createNodes(nodesList, tmNodes) {
+    let nodes = nodesList.map( item => {
+        let node = {};
+
+        node.id = item.tm.value;
+        node.label = item.tmLabel.value;
+
+        if (arrayIncludes(node.id, tmNodes)) {
+            node.type = "node";
+        } else {
+            node.type = "leaf"
+        }
+
+        return node;
+    });
+
+    return nodes
+}
+```
+
+After all that it is time to pass the nodes and links to the d3 function in the `app.js` file
 
 
 
