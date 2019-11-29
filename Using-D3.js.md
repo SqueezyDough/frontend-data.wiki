@@ -19,3 +19,13 @@ Keep in mind that you need a bundler like web pack or rolup to make this work.
 
 #### Versions
 Take a look at the version you are using because some examples use older versions which will not be compatible with your functions.
+
+## My experience with d3
+### Finding examples
+To create a d3 visualisation from scratch is very difficult to do. As an apprentice you basically always need to look for example from the community. There are plenty of examples to find for almost all basic chart types. To make it work though requires some basic d3 knowledge. Most examples use dummy data, so it is up to you to transform the data in the correct format.
+
+### Transforming data
+The charts I've worked with used a strict data pattern. This means you can;t change much about the structure. Transforming data is something you need to spend al lot of time on as the chart simply won't work without a good structure. I've struggled a bit with what I should do with vanilla javascript and what can be done with d3. Although I think I have some basic understanding, I think I need to work with d3 more to truly understand its capabilities.
+
+### Altering the example
+I ended up with having to use a lot of different examples before I had the basic structure that did what I wanted. It took about 5-6 tries to find the right example. Changing the example also took al lot of work. It is really important that you first understand the example and then fully understand the features you want to add, because otherwise you will break the whole thing.
