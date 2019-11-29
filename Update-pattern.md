@@ -34,6 +34,7 @@ nodes = links.map(d => {
 ```
 
 ## Update the data
+![Site](https://github.com/SqueezyDough/frontend-data/blob/master/github/site.png)
 ### Select the nodes
 Here I select all nodes and give it the newly updated nodes variable.
 ```
@@ -55,7 +56,6 @@ Here I use join and enter which will create an enter for my new data.
     // node events
     ...
 ```
-
 
 #### Add events
 Next I add events so every new element has the right click events. These events are to handle the tooltip and I append the infobox for additional information about then node.
@@ -102,6 +102,7 @@ nodeEnter.append("circle")
 ```
 
 ### Update 
+![Update](https://github.com/SqueezyDough/frontend-data/blob/master/github/update.png)
 The update pattern simply works with using `update =>` and then add the pattern for updating. Here I only update the data I need to update which are the node size and the type. 
 ```
 update.select("circle").attr("r", function(d) {
