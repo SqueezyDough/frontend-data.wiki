@@ -34,11 +34,92 @@ nodes = links.map(d => {
 ```
 
 ## Update the data
+### Select the nodes
 Here I select all nodes and give it the newly updated nodes variable.
 ```
 d3.select(".network").select(".nodes").selectAll(".node")
   .data(nodes)
 ```
 
+### Join
+I've used the new join function that comes with d3 v5 to update the data.
+> D3’s data join lets you specify exactly what happens to the DOM as data changes. This makes it fast—you can minimize DOM operations—and expressive—you can animate enter, update and exit separately. Yet power comes at a cost: the data join’s generality makes it hard to learn and easy to forget.
+
+Source: [Observable](https://observablehq.com/@d3/selection-join)
+
+Here I use join and enter which will create an enter for my new data.
+```
+.join( enter => {
+     const nodeEnter = enter.append("g").attr("class","node")
+
+    // node events
+    ...
+```
+
+
+#### Add events
+Next I add events so every new element has the right click events. These events are to handle the tooltip and I append the infobox for additional information about then node.
+```
+ // node events
+.on('click', d => {
+    update(nodes, links, d)
+    nodeInfo.html(`<span class="node-info__label">${d.label}</span> <a class="node-info__link" href=${d.id} target=__blank>${d.id}</a>`)
+            .style("display", "block")
+})
+.on("mouseover", d => {
+    return tooltip.style("visibility", "visible")
+                    .text(d.label)
+})
+.on("mousemove", () => {
+    // tt positioning: https://www.d3-graph-gallery.com/graph/interactivity_tooltip.html
+    return tooltip.style("top", (event.pageY-10)+"px").style("left",(event.pageX+10)+"px")
+})
+.on("mouseout", () => {
+    return tooltip.style("visibility", "hidden")
+}).attr("transform", function(d) {
+    return "translate(" + d.x + "," + d.y + ")";
+});
+```
+The last line is to reposition the nodes.
+
+#### Append circles
+The last step is to append the circle in my enter selection. Here I do an additional check to determine the size of the circle based on its type. I also add the **drag helpers** so the circles can be dragged individually.
+```
+// node circles
+nodeEnter.append("circle")
+.attr("r", function(d) {
+    if (d.type === "node") {
+        return 10;
+    } else {
+        return 6;
+    }
+})
+.attr("class", d => `type-${d.type}`)
+.call(d3.drag()
+    .on("start", dragstarted)
+    .on("drag", dragged)
+    .on("end", dragended));
+```
+
+### Update 
+The update pattern simply works with using `update =>` and then add the pattern for updating. Here I only update the data I need to update which is the node size. 
+```
+update.select("circle").attr("r", function(d) {
+        if (d.type === "node") {
+            return 10;
+        } else {
+            return 6;
+        }
+})
+```
 
 ## Resetting the nodes
+To reset the nodes I use Ann event listener on the reset button. This button calls the update function again and passes all nodes and links as arguments.
+```
+d3.select(".reset-nodes")
+     .on('click', () => {
+            update(allNodes, allLinks)
+            nodeInfo.html(``)
+                 .style("display", "none")
+     })
+```
