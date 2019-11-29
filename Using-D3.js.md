@@ -29,3 +29,6 @@ The charts I've worked with used a strict data pattern. This means you can;t cha
 
 ### Altering the example
 I ended up with having to use a lot of different examples before I had the basic structure that did what I wanted. It took about 5-6 tries to find the right example. Changing the example also took al lot of work. It is really important that you first understand the example and then fully understand the features you want to add, because otherwise you will break the whole thing.
+
+### Updating the data
+The update pattern in d3 is clearly the hardest thing to grasp. I've had many trials and error to get even to most basic pattern working. After that worked I tried to use merge. That didn't work at all and I've ultimately took a look at v5 update pattern. I've got some help to work on the latest update pattern in v5. That does work now but it is not used optimally. The pattern is clean but I still have some redundant code in my app.
