@@ -102,7 +102,7 @@ nodeEnter.append("circle")
 ```
 
 ### Update 
-The update pattern simply works with using `update =>` and then add the pattern for updating. Here I only update the data I need to update which is the node size. 
+The update pattern simply works with using `update =>` and then add the pattern for updating. Here I only update the data I need to update which are the node size and the type. 
 ```
 update.select("circle").attr("r", function(d) {
         if (d.type === "node") {
@@ -110,7 +110,7 @@ update.select("circle").attr("r", function(d) {
         } else {
             return 6;
         }
-})
+}).attr("class", d => `type-${d.type}`)
 ```
 
 ## Resetting the nodes
